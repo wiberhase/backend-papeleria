@@ -4,7 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\CotizacionController;
 // --- RUTAS PÚBLICAS ---
 
 // Login
@@ -16,6 +16,7 @@ Route::post('/productos', [ProductController::class, 'store']);      // Crear nu
 Route::put('/productos/{id}', [ProductController::class, 'update']); // Editar
 Route::delete('/productos/{id}', [ProductController::class, 'destroy']); // Borrar
 Route::post('/productos/{id}/click', [App\Http\Controllers\ProductController::class, 'registerClick']);
+Route::post('/cotizaciones', [CotizacionController::class, 'store']);
 
 // --- RUTAS PROTEGIDAS (Requieren Token) ---
 Route::middleware('auth:sanctum')->group(function () {
